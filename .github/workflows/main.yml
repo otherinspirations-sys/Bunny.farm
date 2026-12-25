@@ -1,0 +1,21 @@
+name: Bunny Farm - Build Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Rust
+        run: |
+          rustc --version
+          cargo --version
+
+      - name: Bunny Farm
+        run: echo "Bunny Farm build environment ready"
