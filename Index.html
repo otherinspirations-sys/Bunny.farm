@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bunny Farm</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f1eaff;
+  color: #452a7a;
+}
+header {
+  background: white;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+button {
+  background: #1fc7d4;
+  color: white;
+  border: 0;
+  border-radius: 16px;
+  padding: 13px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 24px;
+}
+.hero {
+  background: #e0f8fa;
+  border-radius: 30px;
+  padding: 32px;
+  text-align: center;
+}
+.bunny { font-size: 85px; }
+h1 { font-size: 42px; }
+.pool {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  margin-top: 20px;
+  box-shadow: 0 4px 0 #d9cdea;
+}
+#wallet {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.notice {
+  background: #fff4d6;
+  padding: 15px;
+  border-radius: 12px;
+}
+footer {
+  padding: 30px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <strong>🐰 Bunny Farm</strong>
+  <button onclick="connectWallet()">
+    Connect Wallet
+  </button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="bunny">🐰</div>
+    <h1>Bunny Farm</h1>
+    <p>Stake tokens. Grow your rewards.</p>
+    <p>Built on Solana</p>
+    <p id="wallet">Wallet not connected</p>
+  </section>
+
+  <h2>Staking Pools</h2>
+
+  <p class="notice">
+    Preview only. Staking is not active.
+    No real deposits are accepted.
+  </p>
+
+  <section class="pool">
+    <h2>🐰 BUNNY Pool</h2>
+    <p>Stake BUNNY — Earn BUNNY</p>
+    <p>APR: Coming soon</p>
+    <p>Total staked: Not available</p>
+    <p>Your rewards: Not available</p>
+    <p>Lock period: None planned</p>
+    <button disabled>Stake</button>
+    <button disabled>Unstake</button>
+    <button disabled>Harvest</button>
+  </section>
+
+  <section class="pool">
+    <h2>🌱 Partner Pools</h2>
+    <p>Stake BUNNY and earn other tokens.</p>
+    <p>Coming soon</p>
+    <button disabled>Stake</button>
+  </section>
+</main>
+
+<footer>
+  Bunny Farm · Independent Solana project
+</footer>
+
+<script>
+async function connectWallet() {
+  const provider =
+    window.phantom?.solana ||
+    window.solflare;
+
+  const status =
+    document.getElementById("wallet");
+
+  if (!provider) {
+    status.textContent =
+      "Open this site in Phantom or Solflare.";
+    return;
+  }
+
+  try {
+    const result = await provider.connect();
+    const key =
+      result?.publicKey || provider.publicKey;
+
+    status.textContent =
+      "Connected: " + key.toString();
+
+  } catch (error) {
+    status.textContent =
+      "Connection cancelled or unavailable.";
+  }
+}
+</script>
+
+</body>
+</html>
