@@ -11,11 +11,19 @@ permissions:
 jobs:
   build-test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: staking
     steps:
+      - uses: actions/checkout@v4
+
       - name: Check Rust
         run: |
           rustc --version
           cargo --version
 
-      - name: Bunny Farm
-        run: echo "Bunny Farm build environment ready"
+      - name: Check Bunny Staking
+        run: cargo check --workspace
+
+      - name: Run tests
+        run: cargo test --workspace
